@@ -15,6 +15,8 @@ import spikeextractors as se
 import spiketoolkit as st 
 import spikesorters as ss 
 import spikewidgets as sw 
+
+
 ``` 
 
 
@@ -24,6 +26,14 @@ raw_file = 'D:\\ExampleFolder\\Example_Recording.brw'
 RX = se.BiocamRecordingExtractor(raw_file, verbose=True)
 ```
 This creates the recording extractor which allows us to perform several preprocessing steps with on the recording <br />
+Now we can plot an example timeseries <br />
+```python
+fig0, ax1 = plt.subplots(figsize=(30, 8))
+sw.plot_timeseries(RX, channel_ids = [190], figure = fig0, ax = ax1, trange=[begin_s, end_s])
+ax1.set_ylim(1800,2100) #We set the ylimits here, because originally the ylims are way off, maybe a bug...
+```
+![Raw trace](https://github.com/BadenLab/MEA_analysis_GUI/blob/master/Example_analysis/Raw_trace.PNG)
+
 ### Remove trigger channel <br />
 This is usually channel 0,1 if no ROI was selected <br />
 ```python
@@ -42,8 +52,23 @@ RX_car = st.preprocessing.common_reference(RX_normalized, reference='average')
 ### Bandpass filtering
 ```python
 RX_bp = st.preprocessing.bandpass_filter(RX_car, freq_min=300, freq_max=6000)
+fig1, ax1 = plt.subplots(figsize=(30, 8))
+sw.plot_timeseries(RX_bp, channel_ids = [190], figure = fig1, ax = ax1,  trange=[begin_s, end_s])
 ```
+![Raw trace](https://github.com/BadenLab/MEA_analysis_GUI/blob/master/Example_analysis/Bandpass_filter.PNG)
 
+### Example detection
+We can run a detection algorithm on the chunk of the trace to see if/how spikes are detected (depending on thresholds) <br />
+```python
+fig2, ax1 = plt.subplots(figsize=(30, 8))
+sw.plot_timeseries(RX_bp, channel_ids = [190], figure = fig2, ax = ax1,  trange=[begin_s, end_s])
+min_y = ax1.get_ylim()
+min_y = min_y[0]
+nr_spikes = len(test_spiketrain)
+raster_y = np.ones(nr_spikes)*min_y+1
+ax1.scatter(test_spiketrain/freq+w_b,raster_y)
+```
+![Spike detection](https://github.com/BadenLab/MEA_analysis_GUI/blob/master/Example_analysis/Spike_detection.PNG)
 ### Sorting
 Choose the spikesorter of your choice (we usually use Herdingspikes2), note that the spikesorters have to be installed seperately <br />
 ```python
@@ -77,6 +102,7 @@ Hs2_results = se.HS2SortingExtractor('E:\\Example_Folder\\output_folder\\HS2_sor
 fig1, ax1 = plt.subplots(figsize=(30, 8))
 sw.plot_rasters(Hs2_results,ax=ax1)
 ```
+![spiketrains](https://github.com/BadenLab/MEA_analysis_GUI/blob/master/Example_analysis/Spiketraces.PNG)
 
 
 Its a bit silly, but if you want to redo the spikesorting, this, to my knowledge, cant be done with the recording extractor object, <br /> 
@@ -119,7 +145,7 @@ C.CombinedClustering(cluster_subset=nr_spikes, alpha=alpha, bandwidth=3, bin_see
                      min_bin_freq=1, n_jobs=-1)
 ```
 
-
+For further analysis options look [here](https://spikeinterface.readthedocs.io/en/latest/modules/index.html#widgets-tutorials)
 
 
 
