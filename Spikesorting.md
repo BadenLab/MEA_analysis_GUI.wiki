@@ -40,18 +40,19 @@ This is usually channel 0,1 if no ROI was selected <br />
 RX_filtered = st.preprocessing.remove_bad_channels(RX,bad_channel_ids=[0,1])
 ```
 ### Normalize<br />
-
+Has a bug at the moment, will rise issue in spiketoolkit github and link it here.
 ```python
-RX_normalized = st.preprocessing.normalize_by_quantile(RX)
+#RX_normalized = st.preprocessing.normalize_by_quantile(RX)
 ```
 ### Common reference
+We cant do that at the moment as we cant normalise
 To reduce common noise, we filter the signals of all channels based on the average signal across all channels<br />
 ```python
-RX_car = st.preprocessing.common_reference(RX_normalized, reference='average')
+#RX_car = st.preprocessing.common_reference(RX_normalized, reference='average')
 ```
 ### Bandpass filtering
 ```python
-RX_bp = st.preprocessing.bandpass_filter(RX_car, freq_min=300, freq_max=6000)
+RX_bp = st.preprocessing.bandpass_filter(RX_filtered , freq_min=300, freq_max=6000)
 fig1, ax1 = plt.subplots(figsize=(30, 8))
 sw.plot_timeseries(RX_bp, channel_ids = [190], figure = fig1, ax = ax1,  trange=[begin_s, end_s])
 ```
@@ -83,7 +84,7 @@ print(p)
 Next, we change some parameters as we have already filtered the signal, and because of the normalization, the detection threshold should be smaller than suggested <br />
 ```python
 p['clustering_bandwidth'] = 5.0
-p['detect_threshold'] = 2
+p['detect_threshold'] = 20
 p['filter'] = False
 p['pre_scale'] = False
 hs.set_params(**p)
