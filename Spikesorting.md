@@ -86,7 +86,7 @@ Next, we change some parameters as we have already filtered the signal, and beca
 p['clustering_bandwidth'] = 5.0
 p['detect_threshold'] = 20
 p['filter'] = False
-p['pre_scale'] = False
+p['pre_scale'] = True  #Check if error message pops up and set it to false in that case... not sure whats going on exactly
 hs.set_params(**p)
 ```
 Finally, run the spikesorting: <br />
