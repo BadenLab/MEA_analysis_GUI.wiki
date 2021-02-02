@@ -1,4 +1,4 @@
-In the following I describe the common steps for the spikesorting of 3Brain 
+In the following I describe the common steps for the spikesorting of 3Brain MEA recordings
  # 1. Requirements <br />
  1.1.  [Spikeinterface](https://github.com/SpikeInterface) <br />
  1.2. [Herdingspikes2](https://github.com/mhhennig/HS2/tree/master/herdingspikes) <br />
