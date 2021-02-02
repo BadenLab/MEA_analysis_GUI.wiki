@@ -40,7 +40,7 @@ This is usually channel 0,1 if no ROI was selected <br />
 RX_filtered = st.preprocessing.remove_bad_channels(RX,bad_channel_ids=[0,1])
 ```
 ### Normalize<br />
-Has a bug at the moment, will rise issue in spiketoolkit github and link it [here](https://github.com/SpikeInterface/spiketoolkit/issues/432).
+Works only if used with the native values from the HS2 spike detection code, as shown below, for documentation see[here](https://github.com/SpikeInterface/spiketoolkit/issues/432).
 ```python
 RX_normalized = st.preprocessing.normalize_by_quantile(recording = RX, scale=20,median=0.0, q1=0.05, q2=0.95)
 ```
