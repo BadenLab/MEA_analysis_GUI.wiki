@@ -45,7 +45,7 @@ Works only if used with the native values from the HS2 spike detection code, as 
 RX_normalized = st.preprocessing.normalize_by_quantile(recording = RX, scale=20,median=0.0, q1=0.05, q2=0.95)
 ```
 ### Common reference
-We cant do that at the moment as we cant normalise
+
 To reduce common noise, we filter the signals of all channels based on the average signal across all channels<br />
 ```python
 RX_car = st.preprocessing.common_reference(RX_normalized, reference='average')
