@@ -116,10 +116,7 @@ Probe = BioCam(raw_file, masked_channels=None) #The raw file refers to the BIOCA
 ```
 In the following, the set parameters have to match the ones defined when running the spikedetection above (cutout_start,cutout_times...)<br />
 ```python
-cutout_start = 4
-cutout_end = 14
-cutout_length = cutout_end+cutout_start+1
-threshold = 4
+
 to_localize = True
 out_file = 'E:\\Example_Folder\\output_folder'
 hs2_dec = hs2.HSDetection(Probe, left_cutout_time=0.3, right_cutout_time=1.8 ,file_directory_name=out_file, save_all=False)
